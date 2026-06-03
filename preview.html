@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruchi's Birthday Portal 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);min-height:100vh;overflow:hidden;color:white;display:flex;justify-content:center;align-items:center;padding:20px;}
+.background{position:fixed;width:100%;height:100%;overflow:hidden;z-index:-1;}
+.circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:float 10s infinite linear;}
+@keyframes float{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-120vh) rotate(360deg)}}
+.container{width:100%;max-width:800px;}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:25px;padding:40px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+h1{font-size:2.1rem;margin-bottom:15px;}
+p{opacity:.95;line-height:1.8;}
+button{margin-top:25px;padding:14px 30px;border:none;border-radius:50px;cursor:pointer;font-size:1rem;font-weight:600;background:linear-gradient(45deg,#f472b6,#8b5cf6);color:white;}
+input{width:100%;padding:12px;margin-top:12px;border:none;border-radius:12px;font-size:.85rem;outline:none;}
+.hidden{display:none;}
+.success{color:#4ade80;font-weight:600;margin-top:15px;}
+.error{color:#f87171;margin-top:15px;}
+.terminal{background:#020617;padding:20px;border-radius:15px;text-align:left;margin-top:20px;min-height:250px;overflow:auto;}
+.story{position:relative;max-width:350px;margin:auto;border-radius:25px;overflow:hidden;}
+.story-image{width:100%;display:block;}
+.story-overlay{position:absolute;bottom:0;left:0;right:0;padding:25px;background:linear-gradient(transparent,rgba(0,0,0,.9));}
+@media(max-width:480px){h1{font-size:1.6rem;}input{font-size:.8rem;}}
+</style>
+</head>
+<body>
+
+<audio id="bgmusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="background" id="bg"></div>
+
+<div class="container">
+<div class="card" id="screen1">
+<h1>🔒 Secure Birthday Portal</h1>
+<p>Only one person in the world can access today's special message.</p>
+<br><h2>Authorized User:</h2><h1>Ruchi 💖</h1>
+<button onclick="nextScreen('screen1','screen2')">Continue</button>
+</div>
+
+<div class="card hidden" id="screen2">
+<h1>Identity Verification Required</h1>
+<input id="dog" placeholder="Name of my pet dog?">
+<input id="friend" placeholder="Who is our only mutual male friend?">
+<input id="year" placeholder="In which year we met last time?">
+<button onclick="verify()">Verify Identity</button>
+<p id="result"></p>
+</div>
+
+<div class="card hidden" id="screen3">
+<h1>Verification Successful ✅</h1>
+<div class="terminal" id="terminal"></div>
+</div>
+
+<div class="card hidden" id="screen4">
+<h1>🎂 Happy Birthday Ruchi 🎂</h1>
+<div class="message">
+<p>Out of billions of people in the world, today happens to be the birthday of someone truly special.</p><br>
+<p>As a Software Engineer, I wanted to wish you in a way that was a little different from the usual messages, so I built this small experience just for you.</p><br>
+<p>I Wish ki Tum Hamesha Khush raho, And kabhi bhi tumhe life mein koi problem na aaye.</p><br>
+<p>Keep shining, keep growing</p><br>
+<p>✨ Happy Birthday Once Again ✨</p>
+</div>
+<button onclick="showSurprise()">One Last Surprise 🎁</button>
+</div>
+
+<div class="card hidden" id="screen5">
+<div class="story">
+<img src="Ruchi.PNG" class="story-image">
+<div class="story-overlay">
+<h1>Happy Birthday Ruchi ❤️</h1>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const bg=document.getElementById("bg");
+for(let i=0;i<25;i++){let c=document.createElement("div");c.classList.add("circle");let s=Math.random()*80+20;c.style.width=s+"px";c.style.height=s+"px";c.style.left=Math.random()*100+"%";bg.appendChild(c);}
+
+document.addEventListener("click",()=>{
+document.getElementById("bgmusic").play().catch(()=>{});
+},{once:true});
+
+function nextScreen(a,b){document.getElementById(a).classList.add("hidden");document.getElementById(b).classList.remove("hidden");}
+
+function verify(){
+const dog=document.getElementById("dog").value.trim().toLowerCase();
+const friend=document.getElementById("friend").value.trim().toLowerCase();
+const year=document.getElementById("year").value.trim();
+const result=document.getElementById("result");
+
+if(dog==="chikki" && (friend==="prakhar" || friend==="kanku") && year==="2024"){
+result.className="success";
+result.innerHTML="Verification Successful ✅";
+setTimeout(()=>{nextScreen("screen2","screen3");runTerminal();},1200);
+}else{
+result.className="error";
+result.innerHTML="Oops! Authentication Failed ❌";
+}
+}
+
+function runTerminal(){
+const terminal=document.getElementById("terminal");
+const lines=[
+"> initializing birthday_protocol.exe",
+"> loading happiness...",
+"> loading smiles...",
+"> scanning special person...",
+"> special person detected ✔️",
+"> decrypting birthday message...",
+"> ██████████ 100%",
+"> birthday message unlocked 🎉"
+];
+let i=0;
+function t(){
+if(i<lines.length){terminal.innerHTML+=lines[i]+"<br>";i++;setTimeout(t,700);}
+else{setTimeout(()=>nextScreen("screen3","screen4"),1500);}
+}
+t();
+}
+
+function showSurprise(){nextScreen("screen4","screen5");}
+</script>
+</body>
+</html>
